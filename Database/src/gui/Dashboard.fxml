@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gui.DashboardController"
+            prefWidth="1100" prefHeight="680"
+            style="-fx-background-color: #F0F2F5;">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #0A1628; -fx-padding: 12 20;">
+            <Label text="🔒 TelcoGuard"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Subscriber Protection System"
+                   style="-fx-font-size: 11px; -fx-text-fill: #6B82A8;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="alertBadge" text="● 0 Alerts"
+                   style="-fx-text-fill: #EF4444; -fx-font-size: 11px;"/>
+            <Label fx:id="loggedInUser" text="Admin"
+                   style="-fx-text-fill: #6B82A8; -fx-font-size: 11px;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: transparent; -fx-text-fill: #6B82A8; -fx-cursor: hand; -fx-border-color: #1E3358; -fx-border-radius: 4; -fx-padding: 4 10;"/>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="4"
+              style="-fx-background-color: #111E35; -fx-padding: 16 0; -fx-min-width: 180;">
+            <Label text="MAIN"
+                   style="-fx-text-fill: #4A6080; -fx-font-size: 10px; -fx-padding: 0 16 4 16;"/>
+            <Button text="📊  Overview" onAction="#showOverview" maxWidth="Infinity"
+                    style="-fx-background-color: #1A56DB; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16; -fx-cursor: hand;"/>
+            <Button text="📋  Access Logs" onAction="#showAccessLogs" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #A0B0C8; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16; -fx-cursor: hand;"/>
+            <Button text="⚠  Incidents" onAction="#showIncidents" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #A0B0C8; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16; -fx-cursor: hand;"/>
+            <Label text="ADMIN"
+                   style="-fx-text-fill: #4A6080; -fx-font-size: 10px; -fx-padding: 12 16 4 16;"/>
+            <Button text="👤  Staff" onAction="#showStaff" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #A0B0C8; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16; -fx-cursor: hand;"/>
+            <Button text="📱  Subscribers" onAction="#showSubscribers" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #A0B0C8; -fx-alignment: CENTER_LEFT; -fx-padding: 10 16; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <StackPane fx:id="contentArea"
+                   style="-fx-padding: 20; -fx-background-color: #F0F2F5;">
+
+            <!-- OVERVIEW PANEL -->
+            <VBox fx:id="overviewPanel" spacing="16" visible="true">
+                <HBox spacing="12">
+                    <VBox style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 8; -fx-min-width: 180;">
+                        <Label text="Active Staff" style="-fx-text-fill: #6B82A8; -fx-font-size: 11px;"/>
+                        <Label fx:id="activeStaffCount" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #16A34A;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 8; -fx-min-width: 180;">
+                        <Label text="Open Incidents" style="-fx-text-fill: #6B82A8; -fx-font-size: 11px;"/>
+                        <Label fx:id="openIncidentsCount" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 8; -fx-min-width: 180;">
+                        <Label text="Today's Access Events" style="-fx-text-fill: #6B82A8; -fx-font-size: 11px;"/>
+                        <Label fx:id="todayAccessCount" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1A56DB;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 8; -fx-min-width: 180;">
+                        <Label text="Subscribers" style="-fx-text-fill: #6B82A8; -fx-font-size: 11px;"/>
+                        <Label fx:id="subscriberCount" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #D97706;"/>
+                    </VBox>
+                </HBox>
+                <Label text="Recent Incidents"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
+                <TableView fx:id="recentIncidentsTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="incidentTypeCol" text="Type" prefWidth="160"/>
+                        <TableColumn fx:id="incidentSeverityCol" text="Severity" prefWidth="100"/>
+                        <TableColumn fx:id="incidentStatusCol" text="Status" prefWidth="100"/>
+                        <TableColumn fx:id="incidentTimeCol" text="Time" prefWidth="160"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- ACCESS LOGS PANEL -->
+            <VBox fx:id="accessLogsPanel" spacing="12" visible="false">
+                <Label text="Access Logs"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
+                <TableView fx:id="accessLogsTable" prefHeight="500">
+                    <columns>
+                        <TableColumn fx:id="logStaffCol" text="Staff" prefWidth="160"/>
+                        <TableColumn fx:id="logSubscriberCol" text="Subscriber" prefWidth="160"/>
+                        <TableColumn fx:id="logActionCol" text="Action" prefWidth="120"/>
+                        <TableColumn fx:id="logTimeCol" text="Time" prefWidth="160"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- INCIDENTS PANEL -->
+            <VBox fx:id="incidentsPanel" spacing="12" visible="false">
+                <Label text="Incidents"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
+                <TableView fx:id="incidentsTable" prefHeight="500">
+                    <columns>
+                        <TableColumn fx:id="iTypeCol" text="Type" prefWidth="160"/>
+                        <TableColumn fx:id="iSeverityCol" text="Severity" prefWidth="100"/>
+                        <TableColumn fx:id="iDescCol" text="Description" prefWidth="220"/>
+                        <TableColumn fx:id="iStatusCol" text="Status" prefWidth="100"/>
+                        <TableColumn fx:id="iTimeCol" text="Time" prefWidth="140"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- STAFF PANEL -->
+            <VBox fx:id="staffPanel" spacing="12" visible="false">
+                <Label text="Staff Management"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
+                <TableView fx:id="staffTable" prefHeight="500">
+                    <columns>
+                        <TableColumn fx:id="staffNameCol" text="Full Name" prefWidth="180"/>
+                        <TableColumn fx:id="staffEmpIdCol" text="Employee ID" prefWidth="120"/>
+                        <TableColumn fx:id="staffRoleCol" text="Role" prefWidth="120"/>
+                        <TableColumn fx:id="staffStatusCol" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- SUBSCRIBERS PANEL -->
+            <VBox fx:id="subscribersPanel" spacing="12" visible="false">
+                <Label text="Subscriber Records"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
+                <TableView fx:id="subscribersTable" prefHeight="500">
+                    <columns>
+                        <TableColumn fx:id="subNameCol" text="Full Name" prefWidth="180"/>
+                        <TableColumn fx:id="subPhoneCol" text="Phone Number" prefWidth="140"/>
+                        <TableColumn fx:id="subTypeCol" text="Account Type" prefWidth="120"/>
+                        <TableColumn fx:id="subHighValueCol" text="High Value" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

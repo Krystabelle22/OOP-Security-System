@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?> 
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gui.LoginController"
+            style="-fx-background-color: #0A1628;"
+            prefWidth="900" prefHeight="600">
+
+    <VBox alignment="CENTER" spacing="16"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <Label text="🔒 TelcoGuard"
+               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+
+        <Label text="Subscriber Protection System"
+               style="-fx-font-size: 13px; -fx-text-fill: #6B82A8;"/>
+
+        <VBox spacing="12" maxWidth="320"
+              style="-fx-background-color: #111E35; -fx-padding: 30; -fx-background-radius: 12; -fx-border-color: #1E3358; -fx-border-radius: 12;">
+
+            <Label text="Username"
+                   style="-fx-text-fill: #6B82A8; -fx-font-size: 12px;"/>
+            <TextField fx:id="usernameField"
+                       promptText="Enter username"
+                       style="-fx-background-color: #0D1828; -fx-text-fill: white; -fx-prompt-text-fill: #4A6080; -fx-border-color: #1E3358; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10;"/>
+
+            <Label text="Password"
+                   style="-fx-text-fill: #6B82A8; -fx-font-size: 12px;"/>
+            <PasswordField fx:id="passwordField"
+                           promptText="Enter password"
+                           style="-fx-background-color: #0D1828; -fx-text-fill: white; -fx-prompt-text-fill: #4A6080; -fx-border-color: #1E3358; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10;"/>
+
+            <Label fx:id="errorLabel"
+                   style="-fx-text-fill: #EF4444; -fx-font-size: 11px;"
+                   text="" />
+
+            <Button fx:id="loginButton" text="Sign In →"
+                    onAction="#handleLogin"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #1A56DB; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </VBox>  
+    </VBox>
+</AnchorPane>
