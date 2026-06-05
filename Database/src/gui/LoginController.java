@@ -8,6 +8,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import model.Staff;
+import service.AuthService;
 
 public class LoginController {
 
@@ -15,28 +17,34 @@ public class LoginController {
     @FXML private PasswordField passwordField;
     @FXML private Label errorLabel;
 
+    private final AuthService authService = new AuthService();
+
     @FXML
     private void handleLogin() {
-        String username = usernameField.getText().trim();
+        String employeeId = usernameField.getText().trim();
         String password = passwordField.getText().trim();
 
-        if (username.isEmpty() || password.isEmpty()) {
-            errorLabel.setText("Please enter both username and password.");
+        if (employeeId.isEmpty() || password.isEmpty()) {
+            errorLabel.setText("Please enter both employee ID and password.");
             return;
         }
 
-        // Hardcoded for now — will connect to AuthService later
-        if (username.equals("admin") && password.equals("admin123")) {
-            loadDashboard();
-        } else {
-            errorLabel.setText("Invalid credentials. Access denied.");
+        try {
+            Staff staff = authService.login(employeeId, password);
+            if (staff != null) {
+                loadDashboard(staff);
+            }
+        } catch (Exception e) {
+            errorLabel.setText(e.getMessage());
         }
     }
 
-    private void loadDashboard() {
+    private void loadDashboard(Staff staff) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("Dashboard.fxml"));
             Parent root = loader.load();
+            DashboardController controller = loader.getController();
+            controller.initData(staff);
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("TelcoGuard — Dashboard");

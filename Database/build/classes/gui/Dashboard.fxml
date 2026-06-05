@@ -3,13 +3,14 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="gui.DashboardController"
             prefWidth="1100" prefHeight="680"
             style="-fx-background-color: #F0F2F5;">
 
-    <!-- TOP BAR -->
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12"
               style="-fx-background-color: #0A1628; -fx-padding: 12 20;">
@@ -27,7 +28,6 @@
         </HBox>
     </top>
 
-    <!-- SIDEBAR -->
     <left>
         <VBox spacing="4"
               style="-fx-background-color: #111E35; -fx-padding: 16 0; -fx-min-width: 180;">
@@ -48,12 +48,10 @@
         </VBox>
     </left>
 
-    <!-- MAIN CONTENT -->
     <center>
         <StackPane fx:id="contentArea"
                    style="-fx-padding: 20; -fx-background-color: #F0F2F5;">
 
-            <!-- OVERVIEW PANEL -->
             <VBox fx:id="overviewPanel" spacing="16" visible="true">
                 <HBox spacing="12">
                     <VBox style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 8; -fx-min-width: 180;">
@@ -85,7 +83,6 @@
                 </TableView>
             </VBox>
 
-            <!-- ACCESS LOGS PANEL -->
             <VBox fx:id="accessLogsPanel" spacing="12" visible="false">
                 <Label text="Access Logs"
                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
@@ -99,7 +96,6 @@
                 </TableView>
             </VBox>
 
-            <!-- INCIDENTS PANEL -->
             <VBox fx:id="incidentsPanel" spacing="12" visible="false">
                 <Label text="Incidents"
                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
@@ -114,7 +110,6 @@
                 </TableView>
             </VBox>
 
-            <!-- STAFF PANEL -->
             <VBox fx:id="staffPanel" spacing="12" visible="false">
                 <Label text="Staff Management"
                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
@@ -128,11 +123,15 @@
                 </TableView>
             </VBox>
 
-            <!-- SUBSCRIBERS PANEL -->
             <VBox fx:id="subscribersPanel" spacing="12" visible="false">
                 <Label text="Subscriber Records"
                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
-                <TableView fx:id="subscribersTable" prefHeight="500">
+                <HBox spacing="10">
+                    <Button text="Perform Action on Selected"
+                            onAction="#openActionDialog"
+                            style="-fx-background-color: #1A56DB; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                </HBox>
+                <TableView fx:id="subscribersTable" prefHeight="450">
                     <columns>
                         <TableColumn fx:id="subNameCol" text="Full Name" prefWidth="180"/>
                         <TableColumn fx:id="subPhoneCol" text="Phone Number" prefWidth="140"/>
@@ -140,6 +139,43 @@
                         <TableColumn fx:id="subHighValueCol" text="High Value" prefWidth="100"/>
                     </columns>
                 </TableView>
+            </VBox>
+
+            <VBox fx:id="actionDialog" visible="false"
+                  alignment="CENTER"
+                  style="-fx-background-color: rgba(0,0,0,0.4);">
+                <VBox spacing="16" maxWidth="400"
+                      style="-fx-background-color: white; -fx-padding: 24; -fx-background-radius: 10;">
+                    <Label text="Subscriber Action"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0A1628;"/>
+                    <Label fx:id="selectedSubscriberLabel"
+                           text="Subscriber: —"
+                           style="-fx-font-size: 12px; -fx-text-fill: #6B82A8;"/>
+                    <Label text="Select Action"
+                           style="-fx-font-size: 12px; -fx-text-fill: #6B82A8;"/>
+                    <ComboBox fx:id="actionComboBox" maxWidth="Infinity">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="VIEW"/>
+                                <String fx:value="EDIT"/>
+                                <String fx:value="SIM_SWAP"/>
+                                <String fx:value="DELETE"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <HBox spacing="10">
+                        <Button text="Confirm Action"
+                                onAction="#handleSubscriberAction"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #1A56DB; -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                        <Button text="Cancel"
+                                onAction="#closeActionDialog"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #F0F2F5; -fx-text-fill: #0A1628; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
             </VBox>
 
         </StackPane>

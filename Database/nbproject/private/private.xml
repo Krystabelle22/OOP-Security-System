@@ -3,8 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/jackl/OneDrive/Documents/NetBeansProjects/Database/src/database/DBConnection.java</file>
-            <file>file:/C:/Users/jackl/OneDrive/Documents/NetBeansProjects/Database/src/database/DBOperations.java</file>
+            <file>file:/C:/OOP%20Classes/NetBeansProjects/Database/src/gui/Dashboard.fxml</file>
+            <file>file:/C:/OOP%20Classes/NetBeansProjects/Database/src/gui/Login.fxml</file>
+            <file>file:/C:/OOP%20Classes/NetBeansProjects/Database/src/gui/DashboardController.java</file>
+            <file>file:/C:/OOP%20Classes/NetBeansProjects/Database/src/gui/Main.java</file>
         </group>
     </open-files>
 </project-private>

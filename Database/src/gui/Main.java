@@ -15,7 +15,7 @@ public class Main extends Application {
         primaryStage.setTitle("TelcoGuard — Login");
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
-        primaryStage.show();
+        primaryStage.show(); 
     }
 
     public static void main(String[] args) {
